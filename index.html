@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Sunset Strip — Police Pursuit</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.169.0",
+        "cannon-es": "https://esm.sh/cannon-es@0.20.0"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="errBox"></div>
+
+  <div id="hud">
+    <div>Speed: <strong id="speed">0</strong> km/h  |  Sky: <strong id="timeOfDay">Sunset</strong></div>
+    <div>State: <strong id="state">Ready</strong></div>
+    <div>Wanted: <strong id="wanted">★☆☆☆☆ (1)</strong></div>
+    <div>Star Time: <strong id="starTimer">60s</strong>  |  Level: <strong id="levelTimer">06:00</strong></div>
+    <div>Score: <strong id="score">0</strong>  |  Takedowns: <strong id="takedowns">0</strong>  |  Audio: <strong id="audioStatus">ON</strong></div>
+    <div class="nitro-row">
+      <span>Nitro:</span>
+      <div class="nitro-bar"><div id="nitroFill"></div></div>
+    </div>
+  </div>
+
+  <canvas id="radar" width="160" height="160"></canvas>
+
+  <!-- Start / Pause / Level Summary Overlay -->
+  <div id="modalOverlay" class="overlay">
+    <div class="modal-card">
+      <div id="modalBadge" class="badge">PHASE 5 • FINAL EDITION</div>
+      <h1 id="modalTitle">SUNSET STRIP PURSUIT</h1>
+      <p id="modalSubtitle">
+        Survive 6 minutes across 5 wanted stars.<br />
+        1–2★: 3 Police Units  •  3–5★: 5 Units + Roadblocks
+      </p>
+      <div id="summaryGrid" class="summary-grid" style="display: none;">
+        <div><span>Final Score</span><strong id="sumScore">0</strong></div>
+        <div><span>Takedowns</span><strong id="sumTakedowns">0</strong></div>
+        <div><span>Peak Wanted</span><strong id="sumStars">1★</strong></div>
+        <div><span>Time Survived</span><strong id="sumTime">00:00</strong></div>
+      </div>
+      <button id="modalActionBtn" type="button">Start Pursuit</button>
+    </div>
+  </div>
+
+  <div id="controls">
+    <b>W/Up</b>: Gas  | 
+    <b>S/Down</b>: Brake  | 
+    <b>A,D/Arrows</b>: Steer  | 
+    <b>Space</b>: Drift  | 
+    <b>Shift</b>: Nitro  | 
+    <b>T</b>: Sky  | 
+    <b>P</b>: Pause  | 
+    <b>M</b>: Mute  | 
+    <b>R</b>: Reset
+  </div>
+
+  <div id="touch">
+    <div class="pad">
+      <button data-k="a">Left</button>
+      <button data-k="d">Right</button>
+    </div>
+    <div class="pad">
+      <button data-k="p">Pause</button>
+      <button data-k="t">Sky</button>
+      <button data-k="shift">Nitro</button>
+      <button data-k=" ">Drift</button>
+      <button data-k="s">Brake</button>
+      <button data-k="w">Gas</button>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
