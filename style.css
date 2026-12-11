@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #1a1025;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  background: rgba(15, 12, 24, 0.82);
+  border: 1px solid rgba(255, 180, 120, 0.28);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  z-index: 10;
+}
+
+#hud strong {
+  color: #fb923c;
+}
+
+.nitro-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.nitro-bar {
+  width: 130px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+#nitroFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 0.08s linear;
+}
+
+#radar {
+  position: fixed;
+  bottom: 62px;
+  right: 16px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(15, 12, 24, 0.84);
+  border: 2px solid rgba(255, 180, 120, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 18, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 40;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(18, 14, 30, 0.95);
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  border-radius: 18px;
+  padding: 24px 26px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.modal-card h1 {
+  font-size: 1.5rem;
+  color: #fde68a;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.modal-card p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.summary-grid div {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 180, 120, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.summary-grid span {
+  display: block;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.summary-grid strong {
+  font-size: 1.1rem;
+  color: #fb923c;
+}
+
+#modalActionBtn {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+#modalActionBtn:hover {
+  filter: brightness(1.08);
+}
+
+#modalActionBtn:active {
+  transform: scale(0.98);
+}
+
+#controls {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  background: rgba(15, 12, 24, 0.82);
+  border: 1px solid rgba(255, 180, 120, 0.22);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow-x: auto;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  z-index: 10;
+}
+
+#controls b {
+  color: #fde68a;
+}
+
+#errBox {
+  display: none;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  max-width: 440px;
+  background: rgba(69, 10, 10, 0.94);
+  border: 1px solid #f87171;
+  color: #fecaca;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  z-index: 60;
+}
+
+#touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  #controls {
+    display: none;
+  }
+
+  #radar {
+    top: 16px;
+    bottom: auto;
+    right: 16px;
+    width: 112px;
+    height: 112px;
+  }
+
+  #touch {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    padding: 0 12px;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .pad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 54vw;
+    justify-content: flex-end;
+    pointer-events: auto;
+  }
+
+  .pad:first-child {
+    justify-content: flex-start;
+    max-width: 40vw;
+  }
+
+  #touch button {
+    min-width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    font: 600 0.8rem system-ui, sans-serif;
+    color: #fde68a;
+    background: rgba(15, 12, 24, 0.74);
+    border: 1px solid rgba(255, 180, 120, 0.35);
+    touch-action: none;
+  }
+
+  #touch button.on {
+    background: rgba(251, 146, 60, 0.48);
+  }
+}
